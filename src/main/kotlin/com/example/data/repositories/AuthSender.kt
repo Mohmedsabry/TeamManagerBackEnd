@@ -9,8 +9,8 @@ import javax.mail.internet.InternetAddress
 import javax.mail.internet.MimeMessage
 
 fun sendVerificationEmail(recipientEmail: String, resetCode: String) {
-    val username = "mayjak60@gmail.com"       // البريد الإلكتروني الخاص بك
-    val password = "olmo ypye rebf okvo"          // كلمة مرور البريد الإلكتروني الخاص بك
+    val username = System.getenv("MAIL_USERNAME") ?: error("MAIL_USERNAME is not set")
+    val password = System.getenv("MAIL_PASSWORD") ?: error("MAIL_PASSWORD is not set")
 
     // إعدادات الخادم
     val props = Properties().apply {
